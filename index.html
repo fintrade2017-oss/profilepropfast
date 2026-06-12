@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Propfastinvest Group Ltd</title>
+    <style>
+        /* Estética Premium Negra */
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #000000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Pantalla de Bienvenida (La Entrada Sofisticada) */
+        #intro-screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #000000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+            cursor: pointer;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+
+        /* Estilo del Logotipo Pulsable */
+        #intro-screen img {
+            max-width: 220px; /* Ajustado ligeramente para el logo del grupo */
+            height: auto;
+            transition: transform 0.3s ease;
+        }
+
+        /* Efecto al pulsar o pasar el ratón */
+        #intro-screen:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Texto sutil debajo del logo */
+        .tap-text {
+            color: #666666;
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-top: 25px;
+            font-weight: 300;
+        }
+
+        /* Contenedor del Vídeo */
+        .video-container {
+            width: 90%;
+            max-width: 1000px;
+            opacity: 0;
+            transition: opacity 1s ease;
+            z-index: 5;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0px 20px 50px rgba(255, 255, 255, 0.05);
+        }
+
+        video {
+            width: 100%;
+            display: block;
+            background-color: #000;
+        }
+
+        /* Clases de animación */
+        .fade-out {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .fade-in {
+            opacity: 1 !important;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PANTALLA DE ENTRADA: LOGO INTERACTIVO -->
+    <div id="intro-screen" onclick="startExperience()">
+        <!-- Ruta corregida a tu carpeta images y nombre de archivo -->
+        <img src="images/logopropfast.png" alt="Propfastinvest Group Logo">
+        <div class="tap-text">CLICK TO ENTER THE PRESENTATION</div>
+    </div>
+
+    <!-- CONTENEDOR DEL VÍDEO (OCULTO AL PRINCIPIO) -->
+    <div id="main-video-container" class="video-container">
+        <video id="takyma-video" controls preload="auto">
+            <source src="video/video.mp4" type="video/mp4">
+            Tu navegador no soporta la reproducción de este vídeo.
+        </video>
+    </div>
+
+    <!-- SCRIPT DE INTERACCIÓN -->
+    <script>
+        function startExperience() {
+            var introScreen = document.getElementById('intro-screen');
+            var videoContainer = document.getElementById('main-video-container');
+            var video = document.getElementById('takyma-video');
+
+            introScreen.classList.add('fade-out');
+            videoContainer.classList.add('fade-in');
+
+            setTimeout(function() {
+                video.play();
+            }, 300);
+        }
+    </script>
+
+</body>
+</html>
